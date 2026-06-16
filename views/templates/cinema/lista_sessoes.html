@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block title %}Cinema{% endblock %}
+
+{% block content %}
+<h1>Programação do Cinema</h1>
+<div class="acao-botoes">
+    <a class="btn" href="{{ url_for('cinema.cadastrar_sessao') }}">+ Nova sessão</a>
+    <a class="btn btn-secondary" href="{{ url_for('cinema.cadastrar_filme') }}">+ Filme</a>
+</div>
+
+{% if sessoes %}
+<table>
+    <thead>
+        <tr>
+            <th>Filme</th>
+            <th>Sala</th>
+            <th>Data/hora</th>
+            <th>Preço</th>
+            <th>Ingressos</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sessao in sessoes %}
+        <tr>
+            <td>{{ sessao.filme.titulo }}</td>
+            <td>Sala {{ sessao.sala.numero }}</td>
+            <td>{{ sessao.data_hora.strftime('%d/%m/%Y %H:%M') }}</td>
+            <td>R$ {{ "%.2f"|format(sessao.preco) }}</td>
+            <td>{{ sessao.ingressos_disponiveis() }}/{{ sessao.sala.capacidade }}</td>
+            <td><a href="{{ url_for('cinema.comprar_ingresso', sessao_id=sessao.id) }}" class="btn btn-info">Comprar</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="vazio">Nenhuma sessão cadastrada.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "layout.html" %}
+{% block title %}Comprar Ingresso{% endblock %}
+
+{% block content %}
+<h1>Comprar Ingresso</h1>
+
+<div class="detalhes-sessao">
+    <p><strong>Filme:</strong> {{ sessao.filme.titulo }}</p>
+    <p><strong>Sala:</strong> {{ sessao.sala.numero }} ({{ sessao.sala.capacidade }} lugares)</p>
+    <p><strong>Data:</strong> {{ sessao.data_hora.strftime('%d/%m/%Y %H:%M') }}</p>
+    <p><strong>Preço:</strong> R$ {{ "%.2f"|format(sessao.preco) }}</p>
+    <p><strong>Ingressos disponíveis:</strong> {{ sessao.ingressos_disponiveis() }}</p>
+</div>
+
+<form method="POST" action="{{ url_for('cinema.comprar_ingresso', sessao_id=sessao.id) }}">
+    <div class="form-grupo">
+        <label>Nome do comprador</label>
+        <input type="text" name="nome_comprador" required>
+    </div>
+    <div class="form-grupo">
+        <label>Assento</label>
+        <input type="text" name="assento" placeholder="Ex: A1, B5" required>
+    </div>
+    <button type="submit">Confirmar compra</button>
+</form>
+
+<p><a href="{{ url_for('cinema.index') }}">← Voltar</a></p>
+{% endblock %}
